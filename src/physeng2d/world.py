@@ -79,7 +79,7 @@ class World:
         self.step_count = 0
         self.collision_count = 0
 
-    # -- queries ------------------------------------------------------
+    # -- queries ----------------------------------------------------
     def dynamic_bodies(self) -> list[Body]:
         return [b for b in self.bodies if not b.is_static]
 
@@ -110,7 +110,7 @@ class World:
             worst = max(worst, self.floor_y + b.half_height() - b.pos[1])
         return worst
 
-    # -- stepping -----------------------------------------------------
+    # -- stepping ---------------------------------------------------
     def step(self) -> None:
         dt = self.dt
         contacts: set[int] = set()
@@ -159,7 +159,7 @@ class World:
                 frames.append(np.array([b.pos.copy() for b in self.bodies]))
         return frames
 
-    # -- collision resolution -----------------------------------------
+    # -- collision resolution ---------------------------------------
     def _resolve_pair(self, i: int, j: int, contacts: set[int]) -> None:
         a, b = self.bodies[i], self.bodies[j]
         hit = _narrowphase(a, b)
